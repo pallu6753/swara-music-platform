@@ -58,15 +58,35 @@ function normalize(r: ItunesResult): Track {
 }
 
 async function itunes(params: Record<string, string | number>) {
-  const qs = new URLSearchParams({ entity: "song", limit: "24", ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])) });
+  const qs = new URLSearchParams({
+    entity: "song",
+    limit: "36",
+    ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
+  });
   const res = await fetch(`https://itunes.apple.com/search?${qs.toString()}`);
   if (!res.ok) throw new Error("Music API failed");
   const json = (await res.json()) as { results: ItunesResult[] };
-  return json.results.filter((r) => r.previewUrl && r.trackName).map(normalize);
+
+  // Deduplicate identical artwork URLs and filter generic "TOP 20 HITS" compilation stamps
+  const seenArt = new Set<string>();
+  const tracks: Track[] = [];
+  const requestedLimit = Number(params.limit ?? 24);
+
+  for (const r of json.results) {
+    if (!r.previewUrl || !r.trackName || !r.artworkUrl100) continue;
+    if (/top\s*\d+\s*hits/i.test(r.collectionName ?? "")) continue;
+    const t = normalize(r);
+    if (seenArt.has(t.artwork)) continue;
+    seenArt.add(t.artwork);
+    tracks.push(t);
+    if (tracks.length >= requestedLimit) break;
+  }
+
+  return tracks;
 }
 
 export function searchTracks(query: string, limit = 24) {
-  return itunes({ term: query || "top hits", limit });
+  return itunes({ term: query || "indie pop acoustic", limit });
 }
 
 export function tracksByGenre(genre: string, limit = 24) {
@@ -74,9 +94,24 @@ export function tracksByGenre(genre: string, limit = 24) {
 }
 
 export const HOME_SECTIONS: { key: string; title: string; subtitle?: string; term: string }[] = [
-  { key: "trending", title: "Trending now", subtitle: "What the world is playing", term: "top hits 2025" },
-  { key: "focus", title: "Deep focus", subtitle: "Instrumentals for flow", term: "lofi study" },
-  { key: "workout", title: "Workout pulse", subtitle: "High-BPM energy", term: "workout" },
+  {
+    key: "trending",
+    title: "Trending now",
+    subtitle: "Distinct releases across global & Indian charts",
+    term: "arijit singh",
+  },
+  {
+    key: "focus",
+    title: "Deep focus",
+    subtitle: "Instrumentals for flow",
+    term: "lofi study piano",
+  },
+  {
+    key: "workout",
+    title: "Workout pulse",
+    subtitle: "High-BPM energy",
+    term: "workout electronic",
+  },
   { key: "chill", title: "Chill vibes", subtitle: "Wind down", term: "chill acoustic" },
   { key: "hiphop", title: "Hip-hop essentials", term: "hip hop" },
   { key: "indie", title: "Indie discoveries", term: "indie rock" },

@@ -1,5 +1,5 @@
-// Generative gradient album art — no images needed, unique per hue.
-import { Music } from "lucide-react";
+// Warm editorial sleeve artwork fallback for avatars and unbacked covers.
+import { Disc3 } from "lucide-react";
 
 export function CoverArt({
   hue,
@@ -12,27 +12,23 @@ export function CoverArt({
   rounded?: string;
   showIcon?: boolean;
 }) {
-  const bg = `radial-gradient(circle at 30% 20%, oklch(0.72 0.22 ${hue}) 0%, oklch(0.45 0.24 ${hue + 40}) 55%, oklch(0.2 0.15 ${hue - 20}) 100%)`;
+  const bg = `linear-gradient(150deg, oklch(0.66 0.12 ${hue}) 0%, oklch(0.46 0.12 ${(hue + 22) % 360}) 58%, oklch(0.28 0.08 ${(hue + 40) % 360}) 100%)`;
   return (
     <div
-      className={`relative overflow-hidden ${rounded} shadow-[0_10px_40px_oklch(0_0_0/0.5)]`}
+      className={`relative overflow-hidden border border-border/60 ${rounded} shadow-sm`}
       style={{ width: size, height: size, background: bg }}
     >
-      {/* mesh overlay */}
+      {/* Subtle photographic vignette */}
       <div
-        className="absolute inset-0 opacity-40 mix-blend-overlay"
+        className="absolute inset-0"
         style={{
-          background: `conic-gradient(from ${hue}deg at 70% 80%, transparent, oklch(0.9 0.2 ${hue + 60}) 60%, transparent)`,
+          background:
+            "radial-gradient(circle at 35% 25%, rgba(255,255,255,0.16) 0%, transparent 55%, rgba(0,0,0,0.28) 100%)",
         }}
       />
-      {/* subtle grain */}
-      <div className="absolute inset-0 opacity-[0.15]" style={{
-        backgroundImage: "radial-gradient(circle at 50% 50%, white 1px, transparent 1px)",
-        backgroundSize: "3px 3px",
-      }} />
       {showIcon && (
-        <div className="absolute bottom-2 right-2 opacity-70">
-          <Music className="h-4 w-4 text-white" />
+        <div className="absolute bottom-2 right-2 opacity-75">
+          <Disc3 className="h-4 w-4 text-white" />
         </div>
       )}
     </div>

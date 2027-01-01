@@ -4,7 +4,7 @@ import { REWARDS } from "@/lib/mock-data";
 import { Coins, Flame, Trophy, Zap, Gift, Lock } from "lucide-react";
 
 export const Route = createFileRoute("/rewards")({
-  head: () => ({ meta: [{ title: "Rewards — HarmonyX AI" }] }),
+  head: () => ({ meta: [{ title: "Rewards — Swara" }] }),
   component: RewardsPage,
 });
 
@@ -14,7 +14,9 @@ function RewardsPage() {
       <div className="mx-auto max-w-[1400px] space-y-8 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight lg:text-4xl">Rewards</h1>
-          <p className="mt-1 text-muted-foreground">Earn coins, XP, and badges for every session.</p>
+          <p className="mt-1 text-muted-foreground">
+            Earn coins, XP, and badges for every session.
+          </p>
         </div>
 
         {/* Balance cards */}
@@ -53,10 +55,15 @@ function RewardsPage() {
                   <div className="text-sm font-semibold">{m.title}</div>
                   <div className="text-xs font-semibold text-accent">{m.reward}</div>
                 </div>
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full bg-aurora" style={{ width: `${(m.progress / m.target) * 100}%` }} />
+                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
+                  <div
+                    className="h-full bg-aurora"
+                    style={{ width: `${(m.progress / m.target) * 100}%` }}
+                  />
                 </div>
-                <div className="mt-1 text-xs text-muted-foreground">{m.progress}/{m.target}</div>
+                <div className="mt-1 text-xs text-muted-foreground">
+                  {m.progress}/{m.target}
+                </div>
               </div>
             ))}
           </div>
@@ -87,20 +94,24 @@ function RewardsPage() {
         </section>
 
         {/* Redeem — demo */}
-        <section className="glass-strong rounded-3xl border border-white/10 p-6">
+        <section className="glass-strong rounded-3xl border border-border p-6">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-aurora glow-primary">
               <Gift className="h-6 w-6 text-white" />
             </div>
             <div className="flex-1">
-              <div className="text-xs font-semibold uppercase tracking-wider text-accent">Redeem — Demo Mode</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-accent">
+                Redeem — Demo Mode
+              </div>
               <div className="mt-1 font-display text-xl font-bold">Rewards marketplace</div>
               <p className="mt-1 text-sm text-muted-foreground">
-                Trade coins for premium themes, exclusive AI presets, artist merch, and concert tickets.
-                Full marketplace ships in Part 3.
+                Trade coins for studio themes, exclusive AI presets, artist merch, and concert
+                tickets.
               </p>
             </div>
-            <button className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">Coming soon</button>
+            <button className="rounded-full bg-secondary px-4 py-2 text-sm font-semibold">
+              Coming soon
+            </button>
           </div>
         </section>
       </div>

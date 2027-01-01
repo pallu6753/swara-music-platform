@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* HarmonyX AI — Neo Aurora design system */
+/* Swara — Airy Studio Light-Mode Design System (with optional .dark theme) */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -34,9 +34,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-aurora-violet: var(--aurora-violet);
-  --color-aurora-blue: var(--aurora-blue);
-  --color-aurora-pink: var(--aurora-pink);
+  --color-swara-coral: var(--swara-coral);
+  --color-swara-indigo: var(--swara-indigo);
   --color-glass: var(--glass);
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -47,65 +46,109 @@
 :root {
   --radius: 1rem;
 
-  /* Base — deep midnight */
-  --background: oklch(0.13 0.02 285);
-  --foreground: oklch(0.98 0.005 285);
+  /* Airy Studio Light Mode (Default) */
+  --background: #FAFAFA;
+  --foreground: #18181B;
 
-  --card: oklch(0.18 0.025 285);
-  --card-foreground: oklch(0.98 0.005 285);
+  --card: #FFFFFF;
+  --card-foreground: #18181B;
 
-  --popover: oklch(0.16 0.03 285);
-  --popover-foreground: oklch(0.98 0.005 285);
+  --popover: #FFFFFF;
+  --popover-foreground: #18181B;
 
-  /* Neo Aurora accents */
-  --primary: oklch(0.62 0.24 295); /* electric purple #7B2FF7 */
-  --primary-foreground: oklch(0.99 0 0);
+  /* Electric Coral (#FF5A5F) for playback & Indigo (#4F46E5) for AI/Academy */
+  --primary: #FF5A5F;
+  --primary-foreground: #FFFFFF;
 
-  --secondary: oklch(0.22 0.04 285);
-  --secondary-foreground: oklch(0.98 0.005 285);
+  --secondary: #F4F4F5;
+  --secondary-foreground: #18181B;
 
-  --muted: oklch(0.22 0.03 285);
-  --muted-foreground: oklch(0.72 0.02 285);
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A;
 
-  --accent: oklch(0.72 0.18 235); /* electric blue #00C2FF */
-  --accent-foreground: oklch(0.13 0.02 285);
+  --accent: #4F46E5;
+  --accent-foreground: #FFFFFF;
 
-  --destructive: oklch(0.65 0.24 22);
-  --destructive-foreground: oklch(0.99 0 0);
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
 
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.62 0.24 295);
+  --border: #EAEAEA;
+  --input: #E4E4E7;
+  --ring: #FF5A5F;
 
-  --aurora-violet: oklch(0.62 0.24 295);
-  --aurora-blue: oklch(0.72 0.18 235);
-  --aurora-pink: oklch(0.72 0.22 340);
-  --glass: oklch(1 0 0 / 6%);
+  --swara-coral: #FF5A5F;
+  --swara-indigo: #4F46E5;
+  --glass: rgba(255, 255, 255, 0.86);
+  --glass-strong-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: #EAEAEA;
 
   --gradient-aurora: linear-gradient(
     135deg,
-    oklch(0.62 0.24 295) 0%,
-    oklch(0.55 0.22 265) 50%,
-    oklch(0.72 0.18 235) 100%
+    #FF5A5F 0%,
+    #EC4899 48%,
+    #4F46E5 100%
   );
   --gradient-hero: radial-gradient(
-      ellipse 80% 60% at 20% 0%,
-      oklch(0.62 0.24 295 / 0.35) 0%,
+      ellipse 70% 50% at 15% 0%,
+      rgba(255, 90, 95, 0.08) 0%,
       transparent 60%
     ),
     radial-gradient(
-      ellipse 60% 50% at 80% 20%,
-      oklch(0.72 0.18 235 / 0.28) 0%,
+      ellipse 60% 45% at 85% 10%,
+      rgba(79, 70, 229, 0.08) 0%,
       transparent 60%
-    ),
-    radial-gradient(
-      ellipse 70% 40% at 50% 100%,
-      oklch(0.72 0.22 340 / 0.18) 0%,
-      transparent 70%
     );
 
-  --shadow-glow: 0 0 40px oklch(0.62 0.24 295 / 0.35);
-  --shadow-glass: 0 8px 32px oklch(0 0 0 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.06);
+  --shadow-glow: 0 8px 24px rgba(255, 90, 95, 0.24);
+  --shadow-glass: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px rgba(24, 24, 27, 0.04);
+}
+
+.dark {
+  --background: #0E0E12;
+  --foreground: #FAFAFA;
+
+  --card: #16161C;
+  --card-foreground: #FAFAFA;
+
+  --popover: #16161C;
+  --popover-foreground: #FAFAFA;
+
+  --primary: #FF5A5F;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #22222A;
+  --secondary-foreground: #FAFAFA;
+
+  --muted: #22222A;
+  --muted-foreground: #A1A1AA;
+
+  --accent: #6366F1;
+  --accent-foreground: #FFFFFF;
+
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #FF5A5F;
+
+  --glass: rgba(24, 24, 31, 0.72);
+  --glass-strong-bg: rgba(22, 22, 28, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.09);
+
+  --gradient-hero: radial-gradient(
+      ellipse 75% 55% at 20% 0%,
+      rgba(255, 90, 95, 0.16) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 80% 15%,
+      rgba(79, 70, 229, 0.18) 0%,
+      transparent 60%
+    );
+
+  --shadow-glow: 0 0 32px rgba(255, 90, 95, 0.3);
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 @layer base {
@@ -132,15 +175,15 @@
 
 @utility glass {
   background: var(--glass);
-  backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid oklch(1 0 0 / 0.08);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass);
 }
 
 @utility glass-strong {
-  background: oklch(0.18 0.03 285 / 0.7);
-  backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid oklch(1 0 0 / 0.1);
+  background: var(--glass-strong-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-glass);
 }
 
@@ -185,7 +228,26 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: 2px solid var(--aurora-violet);
+    border: 2px solid var(--swara-coral);
     animation: pulse-ring 2s ease-out infinite;
   }
+}
+
+@keyframes float-reaction {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.1);
+  }
+  100% {
+    transform: translateY(-130px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@utility animate-float-reaction {
+  animation: float-reaction 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

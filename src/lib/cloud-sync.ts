@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { usePlayer, type Playlist } from "./player-store";
 import type { Track } from "./music-api";
 import { useAuth } from "@/hooks/use-auth";
+import { useThemeStore, type ThemeMode } from "./theme-store";
 
 function debounce<T extends (...a: never[]) => void>(fn: T, ms: number) {
   let id: ReturnType<typeof setTimeout> | null = null;
@@ -18,19 +19,48 @@ function debounce<T extends (...a: never[]) => void>(fn: T, ms: number) {
 }
 
 async function pullFromCloud(userId: string) {
-  const [likedRes, playlistsRes, itemsRes, recentRes] = await Promise.all([
-    supabase.from("liked_songs").select("track_id, track, liked_at").eq("user_id", userId).order("liked_at", { ascending: false }),
-    supabase.from("playlists").select("*").eq("user_id", userId).order("sort_order", { ascending: true }),
-    supabase.from("playlist_items").select("playlist_id, track_id, track, position").eq("user_id", userId).order("position", { ascending: true }),
-    supabase.from("recently_played").select("track, played_at").eq("user_id", userId).order("played_at", { ascending: false }).limit(40),
+  const [likedRes, playlistsRes, itemsRes, recentRes, settingsRes] = await Promise.all([
+    supabase
+      .from("liked_songs")
+      .select("track_id, track, liked_at")
+      .eq("user_id", userId)
+      .order("liked_at", { ascending: false }),
+    supabase
+      .from("playlists")
+      .select("*")
+      .eq("user_id", userId)
+      .order("sort_order", { ascending: true }),
+    supabase
+      .from("playlist_items")
+      .select("playlist_id, track_id, track, position")
+      .eq("user_id", userId)
+      .order("position", { ascending: true }),
+    supabase
+      .from("recently_played")
+      .select("track, played_at")
+      .eq("user_id", userId)
+      .order("played_at", { ascending: false })
+      .limit(40),
+    supabase.from("user_settings").select("theme").eq("user_id", userId).maybeSingle(),
   ]);
 
   const liked = (likedRes.data ?? []) as unknown as Array<{ track_id: string; track: Track }>;
   const cloudPlaylists = (playlistsRes.data ?? []) as Array<{
-    id: string; name: string; description: string | null; cover_url: string | null;
-    is_public: boolean; is_pinned: boolean; created_at: string; updated_at: string;
+    id: string;
+    name: string;
+    description: string | null;
+    cover_url: string | null;
+    is_public: boolean;
+    is_pinned: boolean;
+    created_at: string;
+    updated_at: string;
   }>;
-  const items = (itemsRes.data ?? []) as unknown as Array<{ playlist_id: string; track_id: string; track: Track; position: number }>;
+  const items = (itemsRes.data ?? []) as unknown as Array<{
+    playlist_id: string;
+    track_id: string;
+    track: Track;
+    position: number;
+  }>;
   const recent = (recentRes.data ?? []) as unknown as Array<{ track: Track }>;
 
   const playlists: Playlist[] = cloudPlaylists.map((p) => {
@@ -69,10 +99,12 @@ async function pullFromCloud(userId: string) {
     });
   }
 
+  const savedTheme = (settingsRes.data as { theme?: string } | null)?.theme;
   return {
     likedIds: liked.map((l) => l.track_id),
     playlists,
     recentlyPlayed: recent.map((r) => r.track),
+    theme: savedTheme === "dark" || savedTheme === "light" ? (savedTheme as ThemeMode) : null,
   };
 }
 
@@ -106,11 +138,18 @@ async function pushPlaylists(userId: string, playlists: Playlist[]) {
   }));
   await supabase.from("playlists").insert(rows);
 
-  const items: Array<{ playlist_id: string; user_id: string; track_id: string; track: Track; position: number }> = [];
+  const items: Array<{
+    playlist_id: string;
+    user_id: string;
+    track_id: string;
+    track: Track;
+    position: number;
+  }> = [];
   real.forEach((p) => {
     p.trackIds.forEach((tid, pos) => {
       const track = p.tracks[tid];
-      if (track) items.push({ playlist_id: p.id, user_id: userId, track_id: tid, track, position: pos });
+      if (track)
+        items.push({ playlist_id: p.id, user_id: userId, track_id: tid, track, position: pos });
     });
   });
   if (items.length) await supabase.from("playlist_items").insert(items as never);
@@ -151,17 +190,30 @@ export function useCloudSync() {
       const localOnly = state.playlists.filter((p) => p.id !== "__liked__" && !cloudIds.has(p.id));
       const mergedPlaylists = [...cloud.playlists, ...localOnly];
       const seen = new Set<string>();
-      const mergedRecent = [...cloud.recentlyPlayed, ...state.recentlyPlayed].filter((t) => {
-        if (seen.has(t.id)) return false;
-        seen.add(t.id);
-        return true;
-      }).slice(0, 40);
+      const mergedRecent = [...cloud.recentlyPlayed, ...state.recentlyPlayed]
+        .filter((t) => {
+          if (seen.has(t.id)) return false;
+          seen.add(t.id);
+          return true;
+        })
+        .slice(0, 40);
 
       usePlayer.setState({
         likedIds: mergedLiked,
         playlists: mergedPlaylists,
         recentlyPlayed: mergedRecent,
       });
+
+      if (cloud.theme) {
+        useThemeStore.getState().setTheme(cloud.theme);
+      } else {
+        void supabase
+          .from("user_settings")
+          .upsert(
+            { user_id: user.id, theme: useThemeStore.getState().theme },
+            { onConflict: "user_id" },
+          );
+      }
 
       // Push merged snapshot back so cloud reflects merge
       const s = usePlayer.getState();
@@ -175,7 +227,10 @@ export function useCloudSync() {
   useEffect(() => {
     if (!user) return;
     const uid = user.id;
-    const pushLikedD = debounce((ids: string[], pls: Playlist[]) => void pushLiked(uid, ids, pls), 800);
+    const pushLikedD = debounce(
+      (ids: string[], pls: Playlist[]) => void pushLiked(uid, ids, pls),
+      800,
+    );
     const pushPlaylistsD = debounce((pls: Playlist[]) => void pushPlaylists(uid, pls), 1200);
     const pushRecentD = debounce((r: Track[]) => void pushRecent(uid, r), 3000);
 
@@ -184,6 +239,16 @@ export function useCloudSync() {
       if (s.playlists !== prev.playlists) pushPlaylistsD(s.playlists);
       if (s.recentlyPlayed !== prev.recentlyPlayed) pushRecentD(s.recentlyPlayed);
     });
-    return () => unsub();
+    const unsubTheme = useThemeStore.subscribe((s, prev) => {
+      if (s.theme !== prev.theme) {
+        void supabase
+          .from("user_settings")
+          .upsert({ user_id: uid, theme: s.theme }, { onConflict: "user_id" });
+      }
+    });
+    return () => {
+      unsub();
+      unsubTheme();
+    };
   }, [user]);
 }

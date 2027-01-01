@@ -41,39 +41,45 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="glass flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition hover:bg-white/10"
+        className="glass flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition hover:bg-secondary"
       >
         {avatar ? (
           <img src={avatar} alt={name} className="h-7 w-7 rounded-full object-cover" />
         ) : (
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-aurora text-xs font-bold text-white">{initial}</div>
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-aurora text-xs font-bold text-white">
+            {initial}
+          </div>
         )}
-        {!compact && <span className="hidden max-w-[120px] truncate text-xs font-semibold sm:block">{name}</span>}
+        {!compact && (
+          <span className="hidden max-w-[120px] truncate text-xs font-semibold sm:block">
+            {name}
+          </span>
+        )}
         <ChevronDown className="h-3 w-3 text-muted-foreground" />
       </button>
 
       {open && (
-        <div className="glass-strong absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-white/10 p-2 shadow-2xl">
+        <div className="glass-strong absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-border p-2 shadow-xl">
           <div className="px-3 py-2">
             <div className="truncate text-sm font-semibold">{name}</div>
             <div className="truncate text-xs text-muted-foreground">{user.email}</div>
           </div>
-          <div className="my-1 h-px bg-white/5" />
+          <div className="my-1 h-px bg-border" />
           <Link
             to="/profile"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-white/5"
+            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-secondary"
           >
             <UserIcon className="h-4 w-4" /> Profile
           </Link>
           <Link
             to="/settings"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-white/5"
+            className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm hover:bg-secondary"
           >
             <Settings className="h-4 w-4" /> Settings
           </Link>
-          <div className="my-1 h-px bg-white/5" />
+          <div className="my-1 h-px bg-border" />
           <button
             onClick={async () => {
               setOpen(false);
@@ -81,7 +87,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
               toast.success("Signed out");
               navigate({ to: "/", replace: true });
             }}
-            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-red-400 hover:bg-red-500/10"
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm text-destructive hover:bg-destructive/10"
           >
             <LogOut className="h-4 w-4" /> Sign out
           </button>

@@ -72,7 +72,10 @@ type PlayerState = {
   createPlaylist: (name: string, description?: string) => Playlist;
   deletePlaylist: (id: string) => void;
   renamePlaylist: (id: string, name: string) => void;
-  updatePlaylist: (id: string, patch: Partial<Pick<Playlist, "description" | "isPublic" | "cover">>) => void;
+  updatePlaylist: (
+    id: string,
+    patch: Partial<Pick<Playlist, "description" | "isPublic" | "cover">>,
+  ) => void;
   duplicatePlaylist: (id: string) => Playlist | null;
   togglePinPlaylist: (id: string) => void;
   addToPlaylist: (id: string, track: Track) => void;
@@ -92,6 +95,38 @@ function shuffleArray<T>(arr: T[], keepIndex: number): { arr: T[]; index: number
 }
 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+const STORAGE_KEY = "swara-player-v1";
+const LEGACY_STORAGE_KEY = "sonexa-player-v2";
+
+const swaraStorage = createJSONStorage(() => {
+  if (typeof window === "undefined") {
+    return undefined as unknown as Storage;
+  }
+  return {
+    getItem: (name: string) => {
+      const current = window.localStorage.getItem(name);
+      if (current !== null) return current;
+      const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy !== null) {
+        try {
+          window.localStorage.setItem(name, legacy);
+        } catch {
+          // Ignore storage quota errors during migration
+        }
+        return legacy;
+      }
+      return null;
+    },
+    setItem: (name: string, value: string) => {
+      window.localStorage.setItem(name, value);
+    },
+    removeItem: (name: string) => {
+      window.localStorage.removeItem(name);
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    },
+  };
+});
 
 export const usePlayer = create<PlayerState>()(
   persist(
@@ -158,7 +193,8 @@ export const usePlayer = create<PlayerState>()(
         else if (from > index && to <= index) newIndex = index + 1;
         set({ queue: q, index: newIndex });
       },
-      clearQueue: () => set({ queue: [], originalQueue: [], index: 0, playing: false, currentTime: 0 }),
+      clearQueue: () =>
+        set({ queue: [], originalQueue: [], index: 0, playing: false, currentTime: 0 }),
 
       toggle: () => set({ playing: !get().playing }),
       setPlaying: (p) => set({ playing: p }),
@@ -200,7 +236,10 @@ export const usePlayer = create<PlayerState>()(
           set({ shuffle: true, queue: arr, index: nIdx });
         } else {
           const current = queue[index];
-          const originalIdx = Math.max(0, originalQueue.findIndex((t) => t.id === current?.id));
+          const originalIdx = Math.max(
+            0,
+            originalQueue.findIndex((t) => t.id === current?.id),
+          );
           set({ shuffle: false, queue: originalQueue, index: originalIdx });
         }
       },
@@ -271,22 +310,35 @@ export const usePlayer = create<PlayerState>()(
       deletePlaylist: (id) => set({ playlists: get().playlists.filter((p) => p.id !== id) }),
       renamePlaylist: (id, name) =>
         set({
-          playlists: get().playlists.map((p) => (p.id === id ? { ...p, name, updatedAt: Date.now() } : p)),
+          playlists: get().playlists.map((p) =>
+            p.id === id ? { ...p, name, updatedAt: Date.now() } : p,
+          ),
         }),
       updatePlaylist: (id, patch) =>
         set({
-          playlists: get().playlists.map((p) => (p.id === id ? { ...p, ...patch, updatedAt: Date.now() } : p)),
+          playlists: get().playlists.map((p) =>
+            p.id === id ? { ...p, ...patch, updatedAt: Date.now() } : p,
+          ),
         }),
       duplicatePlaylist: (id) => {
         const src = get().playlists.find((p) => p.id === id);
         if (!src) return null;
-        const copy: Playlist = { ...src, id: uid(), name: `${src.name} copy`, pinned: false, createdAt: Date.now(), updatedAt: Date.now() };
+        const copy: Playlist = {
+          ...src,
+          id: uid(),
+          name: `${src.name} copy`,
+          pinned: false,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        };
         set({ playlists: [copy, ...get().playlists] });
         return copy;
       },
       togglePinPlaylist: (id) =>
         set({
-          playlists: get().playlists.map((p) => (p.id === id ? { ...p, pinned: !p.pinned, updatedAt: Date.now() } : p)),
+          playlists: get().playlists.map((p) =>
+            p.id === id ? { ...p, pinned: !p.pinned, updatedAt: Date.now() } : p,
+          ),
         }),
       addToPlaylist: (id, track) =>
         set({
@@ -306,7 +358,12 @@ export const usePlayer = create<PlayerState>()(
           playlists: get().playlists.map((p) => {
             if (p.id !== id) return p;
             const { [trackId]: _drop, ...rest } = p.tracks;
-            return { ...p, trackIds: p.trackIds.filter((x) => x !== trackId), tracks: rest, updatedAt: Date.now() };
+            return {
+              ...p,
+              trackIds: p.trackIds.filter((x) => x !== trackId),
+              tracks: rest,
+              updatedAt: Date.now(),
+            };
           }),
         }),
       reorderPlaylist: (id, from, to) =>
@@ -322,8 +379,8 @@ export const usePlayer = create<PlayerState>()(
         }),
     }),
     {
-      name: "sonexa-player-v2",
-      storage: createJSONStorage(() => (typeof window !== "undefined" ? window.localStorage : (undefined as unknown as Storage))),
+      name: STORAGE_KEY,
+      storage: swaraStorage,
       partialize: (s) => ({
         volume: s.volume,
         muted: s.muted,
