@@ -22,6 +22,7 @@ import {
   ACADEMY_COURSES,
   listAcademyProgress,
   recordAcademyPractice,
+  type AcademyCourseCatalogItem,
 } from "@/lib/services/academy";
 import {
   GraduationCap,
@@ -29,10 +30,33 @@ import {
   CheckCircle2,
   Mic,
   MicOff,
+  Music,
   Volume2,
   Radio,
   Sparkles,
 } from "lucide-react";
+
+function CourseCoverImage({ course }: { course: AcademyCourseCatalogItem }) {
+  const [tier, setTier] = useState<"primary" | "fallback" | "icon">("primary");
+
+  if (tier === "icon") {
+    return (
+      <div className="flex h-full w-full items-center justify-center rounded-t-xl bg-gradient-to-br from-[#1E1B4B] to-[#312E81]">
+        <Music className="h-10 w-10 text-indigo-200/90" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={tier === "primary" ? course.imageUrl : course.fallbackImageUrl}
+      alt={course.title}
+      loading="lazy"
+      onError={() => setTier((prev) => (prev === "primary" ? "fallback" : "icon"))}
+      className="h-40 w-full rounded-t-xl object-cover transition duration-300 group-hover:scale-105"
+    />
+  );
+}
 
 export const Route = createFileRoute("/academy")({
   head: () => ({ meta: [{ title: "Academy & AI Vocal Coach — Swara" }] }),
@@ -527,13 +551,8 @@ function AcademyPage() {
                 key={c.courseSlug}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-xs transition hover:border-accent/40 hover:shadow-md"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-stone-200 dark:bg-zinc-800">
-                  <img
-                    src={c.imageUrl}
-                    alt={c.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
+                <div className="relative h-40 w-full overflow-hidden bg-zinc-800">
+                  <CourseCoverImage course={c} />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
                     <PlayCircle className="h-14 w-14 text-white drop-shadow-md" />
