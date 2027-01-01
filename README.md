@@ -1,13 +1,26 @@
 # 🎵 SWARA
 
-### AI-POWERED MUSIC STREAMING, LEARNING & COMMUNITY PLATFORM
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/b4e7ea26-8ecb-413a-8516-697229e8d977"
+    width="100%"
+    alt="Swara Music Platform Banner"
+  />
+</p>
 
-\<p align="center">   \<strong>Music. Creativity. Connection.\</strong>   \<br/>   \<em>Where Music Meets Learning, Creativity & Community.\</em>   \<br/>\<br/>   🎧 LISTEN \&nbsp; • \&nbsp; 🎤 LEARN \&nbsp; • \&nbsp; ✨ CREATE \&nbsp; • \&nbsp; 🌍 CONNECT \</p>
+<h3 align="center">
+  AI-POWERED MUSIC STREAMING, LEARNING & COMMUNITY PLATFORM
+</h3>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/PROJECT-SWARA-8B5CF6?style=for-the-badge](https://img.shields.io/badge/PROJECT-SWARA-8B5CF6?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/STATUS-COMPLETED-22C55E?style=for-the-badge](https://img.shields.io/badge/STATUS-COMPLETED-22C55E?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/DEPLOYMENT-VERCEL-000000?style=for-the-badge&logo=vercel](https://img.shields.io/badge/DEPLOYMENT-VERCEL-000000?style=for-the-badge\&logo=vercel)" /> \</p>
+<p align="center">
+  <strong>Music. Creativity. Connection.</strong>
+  <br/>
+  <em>Where Music Meets Learning, Creativity & Community.</em>
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=flat-square\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TanStack-Start-FF4154?style=flat-square](https://img.shields.io/badge/TanStack-Start-FF4154?style=flat-square)" />   \<img src="[https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=flat-square&logo=supabase&logoColor=white](https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=flat-square\&logo=supabase\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Google-Gemini-8E75FF?style=flat-square&logo=google&logoColor=white](https://img.shields.io/badge/Google-Gemini-8E75FF?style=flat-square\&logo=google\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square\&logo=tailwindcss\&logoColor=white)" /> \</p>
-
+<p align="center">
+  🎧 LISTEN • 🎤 LEARN • ✨ CREATE • 🌍 CONNECT
+</p>
 ---
 
 ## 🌌 ABOUT SWARA
