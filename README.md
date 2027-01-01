@@ -1,112 +1,65 @@
-# 🎵 SWARA — AI-Powered Music Streaming, Learning & Community Platform
+# 🎵 SWARA
 
-<div align="center">
+### AI-POWERED MUSIC STREAMING, LEARNING & COMMUNITY PLATFORM
 
-### Music. Creativity. Connection.
+\<p align="center">   \<strong>Music. Creativity. Connection.\</strong>   \<br/>   \<em>Where Music Meets Learning, Creativity & Community.\</em>   \<br/>\<br/>   🎧 LISTEN \&nbsp; • \&nbsp; 🎤 LEARN \&nbsp; • \&nbsp; ✨ CREATE \&nbsp; • \&nbsp; 🌍 CONNECT \</p>
 
-**Where Music Meets Learning, Creativity & Community.**
+\<p align="center">   \<img src="[https://img.shields.io/badge/PROJECT-SWARA-8B5CF6?style=for-the-badge](https://img.shields.io/badge/PROJECT-SWARA-8B5CF6?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/STATUS-COMPLETED-22C55E?style=for-the-badge](https://img.shields.io/badge/STATUS-COMPLETED-22C55E?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/DEPLOYMENT-VERCEL-000000?style=for-the-badge&logo=vercel](https://img.shields.io/badge/DEPLOYMENT-VERCEL-000000?style=for-the-badge\&logo=vercel)" /> \</p>
 
-An integrated music ecosystem designed to bring streaming, vocal learning, AI-powered creativity, and real-time collaboration together.
-
-[🌐 Live Application](https://swara-music-platform-3xek-mfj92dhml-pallu6753s-projects.vercel.app/) · [💻 GitHub Repository](YOUR_GITHUB_REPOSITORY_URL)
-
-**LISTEN • LEARN • CREATE • CONNECT**
-
-</div>
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=flat-square\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=flat-square&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-Enabled-3178C6?style=flat-square\&logo=typescript\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/TanStack-Start-FF4154?style=flat-square](https://img.shields.io/badge/TanStack-Start-FF4154?style=flat-square)" />   \<img src="[https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=flat-square&logo=supabase&logoColor=white](https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=flat-square\&logo=supabase\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Google-Gemini-8E75FF?style=flat-square&logo=google&logoColor=white](https://img.shields.io/badge/Google-Gemini-8E75FF?style=flat-square\&logo=google\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square\&logo=tailwindcss\&logoColor=white)" /> \</p>
 
 ---
 
-## 📌 Table of Contents
+## 🌌 ABOUT SWARA
 
-1. [Overview](#-overview)
-2. [Project Highlights](#-project-highlights)
-3. [Core Features](#-core-features)
-4. [Application Screenshots](#-application-screenshots)
-5. [Technology Stack](#-technology-stack)
-6. [System Architecture](#-system-architecture)
-7. [Project Structure](#-project-structure)
-8. [Database & Backend](#-database--backend)
-9. [API Integrations](#-api-integrations)
-10. [Installation & Setup](#-installation--setup)
-11. [Environment Configuration](#-environment-configuration)
-12. [Testing & Quality Assurance](#-testing--quality-assurance)
-13. [Security](#-security)
-14. [Deployment](#-deployment)
-15. [Development Roadmap](#-development-roadmap)
-16. [Known Limitations](#-known-limitations)
-17. [Contributing](#-contributing)
-18. [License](#-license)
-19. [Acknowledgements](#-acknowledgements)
+**Swara is more than a music platform. It's a connected musical universe.**
+
+Swara brings together music streaming, intelligent vocal learning, AI-assisted songwriting, collaborative listening and interactive community experiences within one integrated application.
+
+Designed around the idea of making music more accessible, creative and interactive, Swara combines modern web technologies with audio processing, artificial intelligence and real-time communication.
+
+From discovering music to creating original lyrics, practising musical notes and connecting with other music enthusiasts, Swara brings multiple musical experiences together.
+
+> **One platform. Multiple musical experiences. Endless possibilities.**
 
 ---
 
-## 🌟 Overview
+## ✨ EXPLORE THE SWARA EXPERIENCE
 
-**Swara** is a full-stack, AI-powered music platform that combines music streaming, vocal education, intelligent songwriting, and collaborative music experiences into one unified application.
-
-Unlike conventional music applications that focus primarily on streaming, Swara explores the broader musical experience by enabling users to discover music, practice vocal techniques, generate original lyrics, experiment with musical chords, participate in synchronized listening sessions, and engage with interactive music-based activities.
-
-Built using modern full-stack web technologies, Swara integrates browser-based audio processing, AI services, cloud infrastructure, and real-time communication to deliver an interactive musical environment.
-
-### Our Vision
-
-To create a connected musical ecosystem where technology supports creativity, learning makes music accessible, and community brings people together.
-
-### Design Philosophy
-
-Swara follows an **Airy Studio** design approach, featuring:
-
-- Clean and spacious layouts.
-- Soft surfaces and rounded components.
-- Coral-pink and purple accent colours.
-- Responsive application interfaces.
-- Persistent light and dark theme support.
-- Intuitive navigation and interactive experiences.
+| 🎧 Music          | 🎤 Learning     | ✨ Creativity   | 🌍 Community          |
+| ----------------- | --------------- | -------------- | --------------------- |
+| Stream & discover | Practice vocals | Create songs   | Connect & collaborate |
+| Playlists         | Pitch detection | AI songwriting | Harmony Rooms         |
+| Music library     | Sargam practice | Chord studio   | Music Reels           |
 
 ---
 
-## ✨ Project Highlights
+## 🚀 FEATURE HIGHLIGHTS
 
-| Highlight | Description |
-|---|---|
-| Music Ecosystem | Streaming, discovery, learning, creation and community |
-| AI Integration | AI-assisted songwriting and lyric generation |
-| Vocal Intelligence | Browser-based pitch detection and visualization |
-| Music Collaboration | Real-time synchronized Harmony Rooms |
-| Multilingual Experience | Lyrics, translations and transliterations |
-| Gamification | Interactive music challenges and XP tracking |
-| Modern Architecture | Full-stack React application with Supabase backend |
-| Dual Themes | Light and dark interface experiences |
+### 01 · 🎧 MUSIC STREAMING & DISCOVERY
 
----
+**Discover music. Find your rhythm. Enjoy every moment.**
 
-## 🎼 Core Features
-
-### 01. Music Streaming & Discovery
-
-An interactive music discovery and listening experience.
-
-**Features:**
-
-- Music search and discovery.
+- Interactive music search and discovery.
 - Regional and global music collections.
 - Curated playlists and genre exploration.
 - Trending tracks and Indian music mixes.
-- Dedicated music player.
-- Persistent global playback using Zustand and `usePlayer`.
-- Glassmorphic floating mini-player.
+- Dedicated interactive music player.
+- Persistent global playback using Zustand.
+- Floating glassmorphic mini-player.
 - Centralized playback state management.
-- Interactive music artwork and collection displays.
 
-**Application Routes:**
+**Application Routes:** `/` · `/search` · `/player` · `/library`
 
-`/` · `/search` · `/player` · `/library`
+---
 
-### 02. AI Music Academy
+### 02 · 🎤 AI MUSIC ACADEMY
 
-An interactive vocal-learning environment that helps users practice musical notes and understand pitch accuracy.
+**Listen to your voice. Understand your pitch. Improve your musical journey.**
 
-**Features:**
+An interactive vocal-learning environment that combines microphone-based pitch detection with visual feedback and musical practice.
+
+**Features**
 
 - Real-time browser microphone pitch detection.
 - Interactive pitch gauge.
@@ -118,20 +71,19 @@ An interactive vocal-learning environment that helps users practice musical note
 - Vocal-learning progress tracking.
 - Academy progress persistence.
 
-**Technical Components:**
+**Powered by:** Web Audio API · HTML5 Canvas · Audio Synthesis
 
-- `pitch-detector.ts`
-- `audio-synth.ts`
-- Web Audio API
-- HTML5 Canvas
+**Route:** `/academy`
 
-**Application Route:** `/academy`
+---
 
-### 03. AI Songwriting & Chord Studio
+### 03 · ✨ AI SONGWRITING & CHORD STUDIO
 
-An AI-assisted music creation workspace powered by Google Gemini.
+**Turn musical inspiration into creative possibilities.**
 
-**Features:**
+An AI-assisted songwriting workspace powered by Google Gemini.
+
+**Features**
 
 - AI-assisted original lyric generation.
 - Mood-based songwriting.
@@ -142,20 +94,19 @@ An AI-assisted music creation workspace powered by Google Gemini.
 - Playable musical chords.
 - Interactive audio synthesis.
 
-**Technical Components:**
+**Powered by:** Google Gemini API · TanStack Start · Web Audio API
 
-- Google Gemini API.
-- TanStack Start server functions.
-- Web Audio API.
-- `audio-synth.ts`
+**Route:** `/create`
 
-**Application Route:** `/create`
+---
 
-### 04. Real-Time Harmony Rooms
+### 04 · 🎶 REAL-TIME HARMONY ROOMS
+
+**Music is better when shared.**
 
 A collaborative listening experience designed to connect users through synchronized music playback.
 
-**Features:**
+**Features**
 
 - Shared listening sessions.
 - Real-time room presence.
@@ -166,24 +117,17 @@ A collaborative listening experience designed to connect users through synchroni
 - Community-driven queue upvoting.
 - Floating live reactions.
 
-**Technical Implementation:**
+**Technical Implementation:** Supabase Realtime Presence & Broadcast.
 
-Supabase Realtime uses Presence and Broadcast to coordinate room participants and playback events.
+**Route:** `/community`
 
-Supported events:
+---
 
-- `PLAY`
-- `PAUSE`
-- `SEEK`
-- `TRACK_CHANGE`
+### 05 · 🎬 MUSIC REELS & COMMUNITY
 
-**Application Route:** `/community`
+**Share your musical moments. Discover something new.**
 
-### 05. Music Reels & Community
-
-A music-oriented content-sharing environment.
-
-**Features:**
+A music-oriented content-sharing experience.
 
 - Community music reels.
 - Media upload integration.
@@ -192,43 +136,40 @@ A music-oriented content-sharing environment.
 - Music content discovery.
 - Interactive community experiences.
 
-**Backend Resources:**
+**Route:** `/reels`
 
-- `reels`
-- `reels-media` storage
+---
 
-**Application Route:** `/reels`
+### 06 · 🎮 MUSIC GAMES & REWARDS
 
-### 06. Interactive Music Games & Rewards
+**Learn through play. Challenge your musical instincts.**
 
-A gamified music-learning experience designed to make musical practice engaging.
+Interactive musical experiences designed to make music learning engaging.
 
-**Available Games:**
+**🎯 Pitch Sniper**
 
-**Pitch Sniper**
 - Interactive pitch recognition challenge.
 - Pitch-oriented gameplay.
 
-**Lyric & Track Blitz**
+**🎵 Lyric & Track Blitz**
+
 - Music and lyric identification challenge.
 - Interactive track-related gameplay.
 
-**Additional Features:**
+**Rewards & Progression**
 
 - Game score tracking.
 - XP recording.
 - Reward progression.
 - Persistent game records.
 
-**Backend Resource:** `game_scores`
+**Routes:** `/games` · `/rewards`
 
-**Application Routes:** `/games` · `/rewards`
+---
 
-### 07. Multilingual Lyrics & Synchronization
+### 07 · 🌍 MULTILINGUAL LYRICS & SYNCHRONIZATION
 
-An enhanced lyric experience integrated with music playback.
-
-**Features:**
+**Music connects languages, cultures and emotions.**
 
 - Timestamp-based `.lrc` lyric synchronization.
 - Active lyric highlighting.
@@ -237,142 +178,161 @@ An enhanced lyric experience integrated with music playback.
 - Transliteration support.
 - Cached lyric results.
 
-**Supported Languages:**
+**Supported Languages**
 
-- English
-- Kannada
-- Hindi
-- Tamil
+🇬🇧 English · 🇮🇳 Kannada · 🇮🇳 Hindi · 🇮🇳 Tamil
 
-**Backend Resource:** `song_lyrics_cache`
-
-**Application Route:** `/player`
+**Route:** `/player`
 
 ---
 
-## 🖼️ Application Screenshots
+## 🖼️ APPLICATION SHOWCASE
 
-Swara provides both light and dark visual experiences.
+Swara offers two visual experiences, combining modern interface design with an immersive music environment.
 
-### Home Dashboard
+### 🏠 Dashboard Experience
 
-| Airy Studio — Light | Midnight Studio — Dark |
-|---|---|
-| ![Swara Light Dashboard](screenshots/home-light.png) | ![Swara Dark Dashboard](screenshots/home-dark.png) |
+| Light Experience                                      | Dark Experience                                     |
+| ----------------------------------------------------- | --------------------------------------------------- |
+| `![Light Dashboard](screenshots/light-dashboard.png)` | `![Dark Dashboard](screenshots/dark-dashboard.png)` |
 
-### Music Experience
+### 🎧 Music Experience
 
-| Music Player | Music Discovery |
-|---|---|
-| ![Music Player](screenshots/music-player.png) | ![Music Search](screenshots/music-search.png) |
+| Music Player                                    | Music Discovery                                       |
+| ----------------------------------------------- | ----------------------------------------------------- |
+| `![Music Player](screenshots/music-player.png)` | `![Music Discovery](screenshots/music-discovery.png)` |
 
-### Creativity & Learning
+### ✨ Creativity & Learning
 
-| AI Studio | Music Academy |
-|---|---|
-| ![AI Studio](screenshots/ai-studio.png) | ![Music Academy](screenshots/academy.png) |
+| AI Studio                                 | Music Academy                                     |
+| ----------------------------------------- | ------------------------------------------------- |
+| `![AI Studio](screenshots/ai-studio.png)` | `![Music Academy](screenshots/music-academy.png)` |
 
-### Community & Engagement
+### 🌍 Community & Engagement
 
-| Harmony Rooms | Reels & Games |
-|---|---|
-| ![Harmony Rooms](screenshots/harmony-rooms.png) | ![Community and Games](screenshots/community-games.png) |
+| Harmony Rooms                                     | Reels & Games                             |
+| ------------------------------------------------- | ----------------------------------------- |
+| `![Harmony Rooms](screenshots/harmony-rooms.png)` | `![Community](screenshots/community.png)` |
 
-*Replace these example image paths with actual screenshots committed to your repository.*
-
----
-
-## 🛠️ Technology Stack
-
-Swara uses a modern full-stack development ecosystem.
-
-| Layer | Technologies |
-|---|---|
-| Frontend | React 19 |
-| Full-Stack Framework | TanStack Start |
-| Routing | TanStack Router |
-| Build Tool | Vite |
-| Server Runtime | Nitro |
-| Styling | Tailwind CSS v4 |
-| UI Components | Radix UI |
-| Icons | Lucide React |
-| State Management | Zustand |
-| Data Fetching | TanStack Query |
-| Backend | Supabase |
-| Database | PostgreSQL |
-| Authentication | Supabase Auth |
-| Security | Row-Level Security |
-| Real-Time Communication | Supabase Realtime |
-| File Storage | Supabase Storage |
-| AI Services | Google Gemini API |
-| Audio Processing | Web Audio API |
-| Visualizations | HTML5 Canvas |
-| Music Catalog | iTunes Search API |
-| Deployment | Vercel |
+*Replace these illustrative paths with the actual committed screenshot files.*
 
 ---
 
-## 🏗️ System Architecture
+## 🛠️ TECHNOLOGY STACK
 
-Swara follows a full-stack architecture that connects user-facing interfaces with server-side processing, cloud services, audio technologies, and real-time backend infrastructure.
+**Built using a modern full-stack development ecosystem.**
 
-```text
-                         SWARA
-                           |
-                  FRONTEND APPLICATION
-                           |
-                  React 19 + TanStack
-                           |
-          +----------------+----------------+
-          |                |                |
-       Streaming        AI Studio        Academy
-          |                |                |
-      Music Player     Gemini API      Pitch Detection
-      Search           Server Functions Audio Synthesis
-      Library                           Canvas
-          |
-          +----------------+----------------+
-                           |
-                    BACKEND SERVICES
-                           |
-                       SUPABASE
-                           |
-          +----------------+----------------+
-          |                |                |
-      PostgreSQL       Realtime          Storage
-          |                |                |
-       Database       Harmony Rooms     Reels Media
-          |
-     Supabase Auth
-     Row-Level Security
+| Category                | Technologies       |
+| ----------------------- | ------------------ |
+| Frontend                | React 19           |
+| Language                | TypeScript         |
+| Framework               | TanStack Start     |
+| Routing                 | TanStack Router    |
+| Build Tool              | Vite               |
+| Server Runtime          | Nitro              |
+| Styling                 | Tailwind CSS v4    |
+| UI Components           | Radix UI           |
+| Icons                   | Lucide React       |
+| State Management        | Zustand            |
+| Data Fetching           | TanStack Query     |
+| Backend                 | Supabase           |
+| Database                | PostgreSQL         |
+| Authentication          | Supabase Auth      |
+| Security                | Row-Level Security |
+| Real-Time               | Supabase Realtime  |
+| Storage                 | Supabase Storage   |
+| Artificial Intelligence | Google Gemini API  |
+| Audio Processing        | Web Audio API      |
+| Visualization           | HTML5 Canvas       |
+| Music Catalog           | iTunes Search API  |
+| Deployment              | Vercel             |
+
+---
+
+## 🏗️ SYSTEM ARCHITECTURE
+
+Swara connects interactive frontend experiences with server-side processing, cloud infrastructure, audio technologies and real-time services.
+
+```mermaid
+flowchart TB
+    A["🎵 SWARA"] --> B["Frontend Application"]
+    B --> C["React 19 + TanStack Start"]
+
+    C --> D["Music Streaming"]
+    C --> E["AI Songwriting Studio"]
+    C --> F["Music Academy"]
+    C --> G["Harmony Rooms"]
+    C --> H["Reels & Games"]
+
+    D --> I["iTunes Search API"]
+    E --> J["Google Gemini API"]
+    F --> K["Web Audio API"]
+    F --> L["HTML5 Canvas"]
+
+    G --> M["Supabase Realtime"]
+    H --> N["Supabase Storage"]
+
+    C --> O["Supabase Backend"]
+    O --> P["PostgreSQL"]
+    O --> Q["Supabase Auth"]
+    O --> R["Row-Level Security"]
 ```
 
-### Architectural Components
+---
 
-**Frontend Layer**
-- React-based interactive interfaces.
-- TanStack routing and application framework.
-- Zustand-based player state.
-- Tailwind-based design system.
+## 🗄️ DATABASE & BACKEND
 
-**Application Layer**
-- Server-side AI operations.
-- Music playback management.
-- Pitch detection and synthesis.
-- Feature-specific application logic.
+**Supabase powers the backend infrastructure of Swara.**
 
-**Backend Layer**
-- Supabase PostgreSQL.
-- Authentication.
+### Backend Capabilities
+
+- PostgreSQL data management.
+- User authentication.
+- Row-Level Security policies.
 - Realtime Presence and Broadcast.
-- Media storage.
-- Database access policies.
+- Cloud media storage.
+- Learning progress persistence.
+- Music community data management.
+
+### Important Database Resources
+
+| Resource            | Purpose                        |
+| ------------------- | ------------------------------ |
+| `song_lyrics_cache` | Lyrics and translation caching |
+| `academy_progress`  | Vocal-learning progress        |
+| `room_queue_items`  | Shared Harmony Room queues     |
+| `game_scores`       | Game scores and XP             |
+| `reels`             | Community reels data           |
+| `reels-media`       | Reels media storage            |
+
+**Database migrations:** `supabase/migrations/`
 
 ---
 
-## 📁 Project Structure
+## 🔌 API & SERVICE INTEGRATIONS
 
-The following is a logical overview of the application's modules. Update the example paths to match the actual repository before publishing.
+| Integration            | Function                            |
+| ---------------------- | ----------------------------------- |
+| Google Gemini API      | AI songwriting and lyric generation |
+| iTunes Search API      | Music discovery and previews        |
+| Supabase API           | Database and authentication         |
+| Supabase Realtime      | Collaborative listening             |
+| Supabase Storage       | Media management                    |
+| Web Audio API          | Audio synthesis                     |
+| Browser Microphone API | Vocal pitch detection               |
+
+**Integration Highlights**
+
+- Gemini requests are handled through server-side TanStack Start functions.
+- Supabase coordinates backend data and real-time communication.
+- Browser audio capabilities support vocal analysis and musical practice.
+- External music services provide catalog discovery and preview availability.
+
+---
+
+## 📁 PROJECT STRUCTURE
+
+The main application modules include:
 
 ```text
 swara/
@@ -398,12 +358,10 @@ swara/
 │   │   ├── games.tsx
 │   │   └── rewards.tsx
 │   │
-│   ├── lib/
-│   │   ├── music-api.ts
-│   │   ├── audio-synth.ts
-│   │   └── pitch-detector.ts
-│   │
-│   └── ...
+│   └── lib/
+│       ├── music-api.ts
+│       ├── audio-synth.ts
+│       └── pitch-detector.ts
 │
 ├── supabase/
 │   └── migrations/
@@ -414,279 +372,136 @@ swara/
 └── README.md
 ```
 
----
-
-## 🗄️ Database & Backend
-
-Supabase provides the cloud backend infrastructure for Swara.
-
-### Backend Capabilities
-
-- PostgreSQL data management.
-- User authentication.
-- Row-Level Security policies.
-- Realtime Presence.
-- Realtime Broadcast.
-- Cloud media storage.
-- Learning progress persistence.
-- Music community data management.
-
-### Important Database Resources
-
-| Resource | Purpose |
-|---|---|
-| `song_lyrics_cache` | Cached lyrics and translation data |
-| `academy_progress` | Vocal-learning progress |
-| `room_queue_items` | Harmony Room shared queues |
-| `game_scores` | Game scores and XP |
-| `reels` | Community reels data |
-| `reels-media` | Reels media storage |
-
-### Database Migrations
-
-The project currently documents the following migrations:
-
-```text
-supabase/migrations/
-│
-├── 20261203000001_swara_light_theme_default.sql
-│
-└── 20261204095600_swara_schema_expansion.sql
-```
-
-Apply migrations in the documented order and verify the required production schema before using backend-dependent modules.
+*Illustrative module overview; verify filenames against the repository.*
 
 ---
 
-## 🔌 API Integrations
-
-| Integration | Purpose |
-|---|---|
-| Google Gemini API | AI-assisted songwriting and lyric generation |
-| iTunes Search API | Music catalog discovery and previews |
-| Supabase API | Database, authentication and storage |
-| Supabase Realtime | Synchronized music sessions |
-| Web Audio API | Audio synthesis and playback-related processing |
-| Browser Microphone API | Vocal input and pitch detection |
-
-### Integration Notes
-
-- Gemini requests are handled through server-side TanStack Start functions.
-- iTunes Search API is used for music catalog discovery.
-- Supabase manages backend data and real-time communication.
-- Browser audio capabilities support pitch analysis and synthesized practice sounds.
-
-Third-party music availability, playback rights, API quotas, and preview restrictions depend on the respective providers.
-
----
-
-## 🚀 Installation & Setup
+## ⚙️ LOCAL DEVELOPMENT SETUP
 
 ### Prerequisites
 
-Before starting, ensure that you have:
-
-- Node.js compatible with the project dependencies.
+- Node.js compatible with project dependencies.
 - npm.
 - Git.
-- A Supabase account and project.
-- A Google Gemini API key.
+- Supabase account and project.
+- Google Gemini API key for AI features.
 
-### Step 1 — Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd swara
 ```
 
-### Step 2 — Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Step 3 — Configure Environment Variables
+### 3. Configure Environment Variables
 
-Create a `.env` file in the root directory.
-
-Refer to the Environment Configuration section below.
-
-### Step 4 — Configure Supabase
-
-- Create your Supabase project.
-- Configure the required environment variables.
-- Apply the SQL migrations in order.
-- Verify database tables and RLS policies.
-- Configure the required storage resources.
-
-### Step 5 — Start the Development Server
-
-```bash
-npm run dev
-```
-
-### Step 6 — Run Type Checking
-
-```bash
-npx tsc --noEmit
-```
-
-### Step 7 — Build the Application
-
-```bash
-npm run build
-```
-
----
-
-## ⚙️ Environment Configuration
-
-Use `.env.example` as a reference for local configuration.
+Create a `.env` file in the root directory using `.env.example` as a reference.
 
 ```env
-# Supabase Configuration
 VITE_SUPABASE_URL=
 SUPABASE_URL=
 
 VITE_SUPABASE_PUBLISHABLE_KEY=
 SUPABASE_PUBLISHABLE_KEY=
 
-# Server-only credentials
 SUPABASE_SERVICE_ROLE_KEY=
 GEMINI_API_KEY=
 ```
 
-### Environment Variable Security
+### 4. Configure Backend Services
 
-| Variable | Exposure |
-|---|---|
-| `VITE_SUPABASE_URL` | Client-accessible |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Client-accessible |
-| `SUPABASE_URL` | Server configuration |
-| `SUPABASE_PUBLISHABLE_KEY` | Server configuration |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server only |
-| `GEMINI_API_KEY` | Server only |
+Configure the required Supabase project, database migrations, authentication, storage and security policies.
 
-**Important:** Never expose service-role credentials or private API keys through frontend code. Never commit `.env` files containing secrets.
+### 5. Start the Development Server
 
----
+```bash
+npm run dev
+```
 
-## 🧪 Testing & Quality Assurance
+### 6. Type Checking
 
-Quality assurance should cover the main user experiences and backend integrations.
+```bash
+npx tsc --noEmit
+```
 
-### Recommended Verification Areas
+### 7. Production Build
 
-| Area | Verification |
-|---|---|
-| Application Build | Production build succeeds |
-| TypeScript | Type checking |
-| Navigation | Application routes |
-| Audio Player | Playback and persistent state |
-| Lyrics | Synchronization and seeking |
-| Academy | Microphone access and pitch visualization |
-| AI Studio | Server-side AI requests |
-| Harmony Rooms | Presence and playback synchronization |
-| Games | Gameplay and score persistence |
-| Authentication | Login and protected data access |
-| Storage | Media upload and retrieval |
-| Themes | Light and dark mode rendering |
+```bash
+npm run build
+```
 
-Only mark individual tests as passed after actually executing them.
+> 🔐 **Security Reminder:** Never expose service-role credentials or private API keys in frontend code or public repositories.
 
 ---
 
-## 🔐 Security
+## 🔐 SECURITY & CONFIGURATION
 
-Swara incorporates backend security practices through its Supabase infrastructure.
+Swara incorporates security practices through its backend infrastructure.
 
-### Security Considerations
-
-- Server-side management of sensitive API credentials.
+- Server-side handling of sensitive API credentials.
 - Supabase Row-Level Security.
 - Environment-based configuration.
 - Controlled access to protected database resources.
 - Separation of public and private configuration.
 - Secure handling of authentication and user data.
 
-### Best Practices
+---
 
-- Never expose service-role keys.
-- Never commit private credentials.
-- Validate user-generated content.
-- Review database access policies.
-- Configure appropriate storage permissions.
-- Protect server-side AI endpoints against unauthorized use.
+## 🌐 DEPLOYMENT
+
+**Deployment Platform: Vercel**
+
+The project is deployed using Vercel. Production configuration involves the appropriate environment variables, Supabase backend resources and server-side API integrations.
 
 ---
 
-## 🌐 Deployment
+## 🧪 QUALITY & VERIFICATION
 
-Swara is deployed using Vercel.
+Important application verification areas include:
 
-### Live Application
+- Application build and TypeScript checking.
+- Navigation and routing.
+- Music playback and player state.
+- Lyrics synchronization.
+- Microphone permissions and pitch visualization.
+- AI Studio requests.
+- Harmony Room synchronization.
+- Game score persistence.
+- Authentication and protected resources.
+- Media upload and retrieval.
+- Light and dark theme rendering.
 
-**[Launch Swara Music Platform](https://swara-music-platform-3xek-mfj92dhml-pallu6753s-projects.vercel.app/)**
-
-### Deployment Checklist
-
-1. Connect the GitHub repository to Vercel.
-2. Configure the required production environment variables.
-3. Verify the production Supabase project.
-4. Apply required database migrations.
-5. Verify server-side API integrations.
-6. Run production build checks.
-7. Test application navigation and critical user flows.
-8. Verify the deployed application.
-
----
-
-## 🛣️ Development Roadmap
-
-Swara is designed as an evolving music ecosystem.
-
-| Area | Development Focus |
-|---|---|
-| Music Streaming | Playback reliability and discovery improvements |
-| Music Academy | Enhanced pitch feedback and learning experiences |
-| AI Studio | Improved songwriting and creative workflows |
-| Harmony Rooms | Database integration and synchronized collaboration |
-| Reels | Community content and media improvements |
-| Games | Expanded music challenges and reward experiences |
-| Multilingual Experience | Improved lyrics and language support |
-| Platform Quality | Performance, responsiveness and accessibility |
-
-*Roadmap items represent development directions, not confirmed delivery dates or completed features.*
+Individual test results should only be marked as successful after execution.
 
 ---
 
-## ⚠️ Known Limitations
+## ⚠️ TECHNICAL CONSIDERATIONS
 
-- Microphone-based pitch detection requires browser microphone permissions.
-- AI features depend on API availability and configured credentials.
-- Music previews and catalog availability depend on third-party providers.
-- Real-time Harmony Rooms depend on the correct Supabase schema and Realtime configuration.
-- Multilingual AI results may require further correction or review.
-- Production functionality depends on correctly configured backend services.
-
-Update this section as limitations are resolved.
+- Microphone-based pitch detection requires browser permissions.
+- AI functionality depends on API availability and credentials.
+- Music preview availability depends on third-party providers.
+- Real-time collaboration depends on Supabase Realtime configuration.
+- AI-generated multilingual content may require review.
+- Backend-dependent features require appropriate service configuration.
 
 ---
 
-## 🤝 Contributing
+## 🤝 CONTRIBUTING
 
-Contributions, suggestions, and improvements are welcome.
-
-### Contribution Guidelines
+Contributions, suggestions and improvements are welcome.
 
 1. Fork the repository.
 2. Create a feature branch.
 3. Make your changes.
 4. Test the relevant functionality.
-5. Commit your changes with a meaningful message.
-6. Submit a pull request describing your contribution.
-
-Example:
+5. Commit your changes.
+6. Submit a pull request.
 
 ```bash
 git checkout -b feature/your-feature
@@ -697,41 +512,25 @@ git push origin feature/your-feature
 
 ---
 
-## 📄 License
+## 📄 LICENSE
 
-A license has not yet been specified.
-
-Choose and add an appropriate license file before publishing the repository. Until then, do not imply that the project is open-source or that unrestricted reuse is permitted.
+A license has not currently been specified. Please refer to the repository's licensing information before redistributing or reusing the project.
 
 ---
 
-## 🙌 Acknowledgements
+## 🙌 ACKNOWLEDGEMENTS
 
-Swara is built using modern web development technologies and services, including:
+Built with the support of modern technologies and services:
 
-- React
-- TanStack
-- Tailwind CSS
-- Supabase
-- Google Gemini
-- Vercel
-- iTunes Search API
-- Web Audio API
-- Radix UI
-- Lucide
-
-Acknowledgements and third-party attributions should follow the respective provider terms.
+**React · TanStack · Tailwind CSS · Supabase · Google Gemini · Vercel · iTunes Search API · Web Audio API · Radix UI · Lucide**
 
 ---
 
-<div align="center">
-
-# 🎶 SWARA
-
-### More than music. A world of musical possibilities.
-
-**LISTEN. LEARN. CREATE. CONNECT.**
-
-*Where every note opens a new possibility.*
-
-</div>
+\<p align="center">
+&#x20; \<h2 align="center">🎶 SWARA\</h2>
+&#x20; \<h3 align="center">More Than Music. A World of Musical Possibilities.\</h3>
+&#x20; \<br/>
+&#x20; \<strong>LISTEN. LEARN. CREATE. CONNECT.\</strong>
+&#x20; \<br/>\<br/>
+&#x20; \<em>Where every note opens a new possibility. ✨\</em>
+\</p>
